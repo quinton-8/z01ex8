@@ -2,8 +2,6 @@ package main
 
 import (
 	"fmt"
-
-	"github.com/01-edu/z01"
 )
 
 func WordFlip(str string) string {
@@ -26,22 +24,24 @@ func WordFlip(str string) string {
 	}
 
 	result := make([]string, len(words))
-	for _, r := range words {
+	strs := ""
+	for i := range words {
 		result[i] = words[len(words)-1-i]
 	}
 	for i, r := range result {
 		if i > 0 {
-			z01.PrintRune(' ')
-			z01.PrintRune(r)
+			strs += " " + r + "\n"
 		} else {
-			z01.PrintRune(r)
+			strs += r
 		}
+
 	}
+	return strs
 }
 
 func main() {
-	fmt.Print(piscine.WordFlip("First second last"))
-	fmt.Print(piscine.WordFlip(""))
-	fmt.Print(piscine.WordFlip("     "))
-	fmt.Print(piscine.WordFlip(" hello  all  of  you! "))
+	fmt.Print(WordFlip("First second last"))
+	fmt.Print(WordFlip(""))
+	fmt.Print(WordFlip("     "))
+	fmt.Print(WordFlip(" hello  all  of  you! "))
 }
