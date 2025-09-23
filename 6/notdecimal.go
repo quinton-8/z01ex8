@@ -1,45 +1,73 @@
 package main
 
 import (
+	"fmt"
 	"strconv"
-	"strings"
 )
 
 func NotDecimal(dec string) string {
-	// empty input
 	if dec == "" {
 		return "\n"
 	}
 
-	// check if valid float
-	if _, err := strconv.ParseFloat(dec, 64); err != nil {
+	dot := -1
+	for i := 0; i < len(dec); i++ {
+		if dec[i] == '.' {
+			dot = i 
+			break
+		}
+	}
+
+	if dot == -1 {
 		return dec + "\n"
 	}
 
-	// no decimal point
-	if !strings.Contains(dec, ".") {
+	intPart := dec[:dot]
+	fracPart := dec[dot+1:]
+
+	if fracPart == "" {
+		return dec + "\n"
+	}
+	
+    if _, err := strconv.Atoi(intPart); err != nil {
+		return dec + "\n"
+	}
+	if _, err := strconv.Atoi(fracPart); err != nil {
 		return dec + "\n"
 	}
 
-	// split into integer and decimal parts
-	parts := strings.Split(dec, ".")
-	intPart, fracPart := parts[0], parts[1]
-
-	// if fractional part is only zeros
-	if allZeros(fracPart) {
-		return intPart + "\n"
+	fracZeros := true
+	for i := 0; i < len(fracPart); i++ {
+		if fracPart[i] != '0' {
+			fracZeros = false 
+			break
+		}
+	}
+	if fracZeros {
+		return dec + "\n"
+	}
+    
+	intZeros := true
+	for i := 0; i < len(intPart); i++ {
+		if intPart[i] != '0' {
+			intZeros = false 
+			break
+		}
+	}
+	if intZeros {
+		return fracPart + "\n"
 	}
 
-	// otherwise remove the dot (int + frac)
 	return intPart + fracPart + "\n"
 }
 
-// helper: check if string has only zeros
-func allZeros(s string) bool {
-	for _, r := range s {
-		if r != '0' {
-			return false
-		}
-	}
-	return true
+func main() {
+	fmt.Print(NotDecimal("0.1"))
+	fmt.Print(NotDecimal("174.2"))
+	fmt.Print(NotDecimal("0.1255"))
+	fmt.Print(NotDecimal("1.20525856"))
+	fmt.Print(NotDecimal("-0.0f00d00"))
+	fmt.Print(NotDecimal(""))
+	fmt.Print(NotDecimal("-19.525856"))
+	fmt.Print(NotDecimal("1952"))
 }

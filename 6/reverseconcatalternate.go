@@ -1,7 +1,10 @@
 package main
 
+import (
+	"fmt"
+)
+
 func RevConcatAlternate(slice1, slice2 []int) []int {
-	// reverse helper
 	reverse := func(s []int) []int {
 		r := make([]int, len(s))
 		for i := range s {
@@ -14,37 +17,23 @@ func RevConcatAlternate(slice1, slice2 []int) []int {
 	s2 := reverse(slice2)
 
 	result := []int{}
-	i, j := 0, 0
 
-	// determine which slice to start with
-	useFirst := false
-	if len(s1) >= len(s2) {
-		useFirst = true
+	if len(s1) < len(s2) {
+		s1, s2 = s2, s1
 	}
 
-	for i < len(s1) || j < len(s2) {
-		if useFirst {
-			if i < len(s1) {
-				result = append(result, s1[i])
-				i++
-			}
-		} else {
-			if j < len(s2) {
-				result = append(result, s2[j])
-				j++
-			}
-		}
+	diff := len(s1) - len(s2)
+	result = append(result, s1[:diff]...)
 
-		// alternate turn, but if one slice is finished,
-		// continue with the other
-		if i < len(s1) && j < len(s2) {
-			useFirst = !useFirst
-		} else if i < len(s1) && j >= len(s2) {
-			useFirst = true
-		} else if j < len(s2) && i >= len(s1) {
-			useFirst = false
-		}
+	for i := 0; i < len(s2); i++ {
+		result = append(result, s1[diff+i], s2[i])
 	}
-
 	return result
+}
+
+func main() {
+	fmt.Println(RevConcatAlternate([]int{1, 2, 3}, []int{4, 5, 6}))
+	fmt.Println(RevConcatAlternate([]int{1, 2, 3}, []int{4, 5, 6, 7, 8, 9}))
+	fmt.Println(RevConcatAlternate([]int{1, 2, 3, 9, 8}, []int{4, 5}))
+	fmt.Println(RevConcatAlternate([]int{1, 2, 3}, []int{}))
 }

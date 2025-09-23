@@ -1,11 +1,14 @@
 package main
 
+import (
+	"fmt"
+)
+
 func FifthAndSkip(str string) string {
 	if str == "" {
 		return "\n"
 	}
 
-	// filter spaces
 	chars := []rune{}
 	for _, r := range str {
 		if r != ' ' {
@@ -22,20 +25,22 @@ func FifthAndSkip(str string) string {
 
 	for i := 0; i < len(chars); i++ {
 		count++
-		// add character
 		result = append(result, chars[i])
 
-		// if 5 chars collected
 		if count == 5 {
-			// add space
 			result = append(result, ' ')
-			// skip the 6th char if available
 			if i+1 < len(chars) {
-				i++ // skip
+				i++
 			}
 			count = 0
 		}
 	}
 
 	return string(result) + "\n"
+}
+
+func main() {
+	fmt.Print(FifthAndSkip("abcdefghijklmnopqrstuwxyz"))
+	fmt.Print(FifthAndSkip("This is a short sentence"))
+	fmt.Print(FifthAndSkip("1234"))
 }
