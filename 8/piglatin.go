@@ -9,11 +9,9 @@ func main() {
 
 	arg := os.Args[1]
 	result := ""
-	start := 0
 	for i, r := range arg {
-		start++
 		if r == 'a' || r == 'e' || r == 'i' || r == 'o' || r == 'u' || r == 'A' || r == 'E' || r == 'I' || r == 'O' || r == 'U' {
-			result += arg[i:] + arg[:start-1] + "ay"
+			result += arg[i:] + arg[:i] + "ay"
 			os.Stdout.WriteString(result+"\n")
 			return
 		}
